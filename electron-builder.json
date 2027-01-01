@@ -1,0 +1,16 @@
+{
+  "appId": "com.peakdev.nova",
+  "productName": "NOVA Compression Engine",
+  "extraMetadata": { "main": "electron/main.cjs", "version": "0.5.0" },
+  "directories": { "output": "release" },
+  "files": ["electron/**/*", "dist/**/*", "package.json"],
+  "win": {
+    "icon": "electron/icon.ico",
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ]
+  },
+  "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "NOVA" },
+  "portable": { "artifactName": "${productName}-${version}-portable.${ext}" }
+}

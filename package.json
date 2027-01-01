@@ -1,0 +1,74 @@
+{
+  "name": "project-nova",
+  "productName": "Project NOVA",
+  "version": "0.5.0",
+  "description": "High-performance file compression and analysis desktop app.",
+  "author": {
+    "name": "PeakDev",
+    "email": "traderxhesandu@gmail.com"
+  },
+  "homepage": "https://github.com",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron:dev": "electron .",
+    "electron:build": "vite build && electron-builder --win",
+    "electron:portable": "vite build && electron-builder --win portable",
+    "electron:dir": "vite build && electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "com.peakdev.projectnova",
+    "productName": "Project NOVA",
+    "copyright": "Copyright © 2026 PeakDev",
+    "directories": {
+      "output": "release/${version}",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.cjs"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Project NOVA",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3"
+  }
+}
